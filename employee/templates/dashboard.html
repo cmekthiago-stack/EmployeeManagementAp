@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<h2 class="mb-4">Dashboard</h2>
+
+<div class="row">
+    <div class="col-md-3 mb-4">
+        <div class="card text-white bg-primary h-100">
+            <div class="card-body">
+                <h5 class="card-title">Total Employees</h5>
+                <p class="card-text fs-3">{{ total_employees }}</p>
+            </div>
+            <div class="card-footer">
+                <a href="{% url 'list' %}" class="text-white">View All Employees <i class="fas fa-arrow-circle-right"></i></a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 mb-4">
+        <div class="card text-white bg-success h-100">
+            <div class="card-body">
+                <h5 class="card-title">Approved Employees</h5>
+                <p class="card-text fs-3">{{ approved_employees }}</p>
+            </div>
+            <div class="card-footer">
+                <a href="{% url 'list' %}?status=approved" class="text-white">View Approved <i class="fas fa-arrow-circle-right"></i></a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 mb-4">
+        <div class="card text-white bg-warning h-100">
+            <div class="card-body">
+                <h5 class="card-title">Pending Employees</h5>
+                <p class="card-text fs-3">{{ pending_employees }}</p>
+            </div>
+            <div class="card-footer">
+                <a href="{% url 'list' %}?status=pending" class="text-white">View Pending <i class="fas fa-arrow-circle-right"></i></a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 mb-4">
+        <div class="card text-white bg-danger h-100">
+            <div class="card-body">
+                <h5 class="card-title">Nullified Employees</h5>
+                <p class="card-text fs-3">{{ nullified_employees }}</p>
+            </div>
+            <div class="card-footer">
+                <a href="{% url 'list' %}?status=nullified" class="text-white">View Nullified <i class="fas fa-arrow-circle-right"></i></a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-6 mb-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title">Admin Panel</h5>
+                <p class="card-text">Manage all aspects of your application, including user authentication, permissions, and data models.</p>
+            </div>
+            <div class="card-footer">
+                <a href="/admin/" class="btn btn-info">Go to Admin Panel</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6 mb-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title">Add New Employee</h5>
+                <p class="card-text">Quickly add a new employee record to the system.</p>
+            </div>
+            <div class="card-footer">
+                <a href="{% url 'create' %}" class="btn btn-success">Add Employee</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
