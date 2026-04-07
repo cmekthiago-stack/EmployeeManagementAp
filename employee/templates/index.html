@@ -8,6 +8,9 @@
     <!-- Django template block for the page title -->
     <title>{%block title%} Django CRUD {%endblock%}</title>
 
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="{% static 'images/gamer.jpg' %}">
+
     <!-- Bootstrap CSS from a CDN -->
     <link
       href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css"
@@ -134,14 +137,12 @@
                 if (currentPercentage <= 100) {
                     percentageCounter.textContent = currentPercentage + '%';
                 } else {
+                    // When 100% is reached, clear the interval and show the button
                     clearInterval(interval);
+                    percentageCounter.style.display = 'none';
+                    enterButton.style.display = 'block';
                 }
             }, splashDuration / 100);
-
-            setTimeout(function() {
-                percentageCounter.style.display = 'none';
-                enterButton.style.display = 'block';
-            }, splashDuration);
 
             // When the enter button is clicked, set the session flag and redirect to the dashboard
             enterButton.addEventListener('click', function() {
