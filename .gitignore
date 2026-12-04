@@ -21,3 +21,13 @@ staticfiles/
 .idea/
 *.swp
 *.swo
+
+.venv/
+__pycache__/
+*.py[cod]
+.env
+db.sqlite3
+staticfiles/
+
+db.sqlite3.backup
+employees_backup.json
